@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDA Simulator Pro | Educational Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pushdown Automaton Simulator</h1>
+            <p>Define transitions, visualize the stack, and trace execution.</p>
+        </header>
+
+        <div class="main-layout">
+            <div class="panel left-panel">
+                <div class="panel-header">
+                    <h2>Configuration</h2>
+                    <select id="presetSelect" class="btn btn-secondary">
+                        <option value="">-- Load Preset --</option>
+                        <option value="anbn">aⁿbⁿ (Equal Count)</option>
+                        <option value="wwr">wwᴿ (Even Palindrome)</option>
+                        <option value="balanced">Balanced Parentheses</option>
+                    </select>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label>Start State</label>
+                        <input type="text" id="startState" value="q0">
+                    </div>
+                    <div class="form-group">
+                        <label>Accept States (CSV)</label>
+                        <input type="text" id="acceptStates" value="q2">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Transitions: δ(State, Input, Pop) → (Next, Push)</label>
+                    <div class="table-header">
+                        <span>State</span><span>In</span><span>Pop</span><span></span><span>Next</span><span>Push</span>
+                    </div>
+                    <div id="transitionTable" class="transition-table">
+                        </div>
+                    <button id="addRowBtn" class="btn btn-secondary" style="margin-top: 10px; width: 100%;">+ Add Transition</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Input String</label>
+                    <input type="text" id="inputString" value="aabb" placeholder="e.g., aabb">
+                </div>
+
+                <div class="controls">
+                    <button id="resetBtn" class="btn btn-danger">Reset</button>
+                    <button id="stepBtn" class="btn btn-primary">Step</button>
+                    <button id="runBtn" class="btn btn-primary">Auto Run</button>
+                    <button id="pauseBtn" class="btn btn-secondary">Pause</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Speed</label>
+                    <input type="range" id="speedSlider" min="100" max="1900" value="1200">
+                </div>
+            </div>
+
+            <div class="panel right-panel">
+                <div class="vis-section">
+                    <h3>State Control</h3>
+                    <div id="statesContainer" class="states-container"></div>
+                </div>
+
+                <div class="vis-section">
+                    <h3>Input Tape</h3>
+                    <div id="tapeContainer" class="tape-container"></div>
+                </div>
+
+                <div class="vis-section split-vis">
+                    <div class="stack-section">
+                        <h3>Stack</h3>
+                        <div id="stackContainer" class="stack-container"></div>
+                    </div>
+                    <div class="log-section">
+                        <h3>Step Explanation</h3>
+                        <div id="logContainer" class="log-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
